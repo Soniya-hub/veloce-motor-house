@@ -176,7 +176,6 @@ function buildCar() {
   car.add(new THREE.Mesh(bodyGeometry(), [paint, glass]));
 
   const archMat = new THREE.MeshStandardMaterial({ color: 0x141518, roughness: 0.75, metalness: 0.2 });
-  const trimMat = new THREE.MeshStandardMaterial({ color: 0x0C0D0F, roughness: 0.78, metalness: 0.2, envMapIntensity: 0.35 });
 
   for (const x of [AXLE_F, AXLE_R]) {
     for (const z of [TRACK, -TRACK]) {
@@ -194,14 +193,6 @@ function buildCar() {
       car.add(arch);
     }
   }
-
-  // a shallow splitter tucked under the nose, and a diffuser under the tail
-  const splitter = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.028, 1.12), trimMat);
-  splitter.position.set(1.84, 0.185, 0);
-  car.add(splitter);
-  const diffuser = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.07, 1.02), trimMat);
-  diffuser.position.set(-1.84, 0.255, 0);
-  car.add(diffuser);
 
   const head = new THREE.MeshStandardMaterial({
     color: 0xF4F1EA, emissive: 0xFFEBC9, emissiveIntensity: 1.3, roughness: 0.18, metalness: 0.1
