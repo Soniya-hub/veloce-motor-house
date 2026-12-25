@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELOCE Motor House — Independent spirit. Exceptional cars.</title>
+<meta name="description" content="VELOCE Motor House is a small, considered collection of exceptional cars. Turn the car, choose your finish, and come and drive it.">
+<meta name="theme-color" content="#F3F0EA">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/veloce.css">
+<script type="importmap">
+{"imports":{
+  "three":"./js/vendor/three/three.module.js",
+  "three/addons/":"./js/vendor/three/addons/"
+}}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="arw" viewBox="0 0 12 12"><path d="M3 9L9 3M9 3H3.9M9 3v5.1" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="coupe" viewBox="0 0 200 72">
+    <path d="M8 52c0-7 4-12 12-13l22-2c6-10 20-16 38-16s31 5 39 15l24 3c9 1 14 6 14 13v2H8z" fill="currentColor" opacity=".14"/>
+    <path d="M8 54V52c0-7 4-12 12-13l22-2c6-10 20-16 38-16s31 5 39 15l24 3c9 1 14 6 14 13v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M56 36l9-11h21v11zM94 25h17l11 11H94z" fill="currentColor" opacity=".4"/>
+    <circle cx="52" cy="54" r="11" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="146" cy="54" r="11" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M8 54h33M63 54h72M157 54h35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="wordmark" href="index.html"><b>VELOCE</b><span>MOTOR HOUSE</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M0 1h14M0 5h14M0 9h14" stroke="currentColor" stroke-width="1.3"/></svg>
+    </button>
+    <nav class="hdr-nav" id="nav">
+      <a href="collection.html">The collection</a>
+      <a href="#approach">Our approach</a>
+    </nav>
+    <a class="btn btn--ink" href="collection.html">Find your drive <svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Independent spirit. Exceptional cars.</p>
+      <div class="hero-top">
+        <h1 class="display">For the love<br>of the drive.</h1>
+        <div class="hero-aside">
+          <p class="body-sm">Some cars get you there. The right one makes you take the long way home.</p>
+          <a class="btn btn--rust" href="collection.html">Explore the collection <svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
+        </div>
+      </div>
+
+      <!-- the 3D stage -->
+      <div class="stage" id="stage">
+        <span class="stage-badge">The paint studio</span>
+        <canvas id="carCanvas" aria-label="A three-dimensional coupe you can turn and repaint"></canvas>
+        <div class="stage-hint" id="hint">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 5.5L2.5 8 5 10.5M11 5.5L13.5 8 11 10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Drag to turn
+        </div>
+        <div class="swatches" id="swatches" role="group" aria-label="Paint finish"></div>
+        <div class="stage-fallback"><svg viewBox="0 0 200 72"><use href="#coupe"></use></svg></div>
+      </div>
+
+      <div class="stage-caption">
+        <div class="nm">
+          <span class="idx">01 /</span>
+          <div>
+            <b>See it in your finish.</b>
+            <div class="sub">Turn the car, change the paint, then come and drive the real one.</div>
+          </div>
+        </div>
+        <a class="textlink" href="collection.html">Discover this car <svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section class="sec" id="collection">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <div>
+          <p class="eyebrow eyebrow--rust">01 / The collection</p>
+          <h2 class="h2">A considered collection.</h2>
+        </div>
+        <p class="body-sm">Distinctive cars. Chosen with care. Ready for whatever comes next.</p>
+      </div>
+
+      <div class="grid3" id="featured">
+        <article class="vcard tilt rise rise-2">
+          <div class="vcard-media" data-thumb="0"><img data-real src="images/c1.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="ph"><svg viewBox="0 0 200 72"><use href="#coupe"></use></svg></div></div>
+          <div class="vcard-meta"><span>2018</span><span>23,400 miles</span></div>
+          <h3>Porsche 911 Carrera</h3>
+          <div class="vcard-foot">
+            <span class="vcard-price">£76,950</span>
+            <a class="circ" href="collection.html" aria-label="View the Porsche 911 Carrera"><svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
+          </div>
+        </article>
+
+        <article class="vcard tilt rise rise-3">
+          <div class="vcard-media" data-thumb="1"><img data-real src="images/c2.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="ph"><svg viewBox="0 0 200 72"><use href="#coupe"></use></svg></div></div>
+          <div class="vcard-meta"><span>2021</span><span>18,600 miles</span></div>
+          <h3>BMW M4 Competition</h3>
+          <div class="vcard-foot">
+            <span class="vcard-price">£57,950</span>
+            <a class="circ" href="collection.html" aria-label="View the BMW M4 Competition"><svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
+          </div>
+        </article>
+
+        <article class="vcard tilt rise">
+          <div class="vcard-media" data-thumb="2"><img data-real src="images/c3.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="ph"><svg viewBox="0 0 200 72"><use href="#coupe"></use></svg></div></div>
+          <div class="vcard-meta"><span>2022</span><span>12,900 miles</span></div>
+          <h3>Jaguar F-Type R</h3>
+          <div class="vcard-foot">
+            <span class="vcard-price">£64,500</span>
+            <a class="circ" href="collection.html" aria-label="View the Jaguar F-Type R"><svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE VELOCE WAY ============ -->
+  <section class="sec" id="approach" style="padding-top:0">
+    <div class="wrap">
+      <div class="way rise">
+        <div class="way-img">
+          <img data-real src="images/interior.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <div class="ph"><svg viewBox="0 0 200 72"><use href="#coupe"></use></svg></div>
+        </div>
+        <div class="way-panel">
+          <p class="eyebrow">02 / The Veloce way</p>
+          <h2 class="h2">Good cars.<br>Better company.</h2>
+          <p>Buying a car should feel as good as driving it. We keep our collection small, our standards high and our conversations refreshingly straightforward.</p>
+          <div class="pts">
+            <div class="pt"><i>01</i><div><b>Chosen, never just stocked.</b><span>Character, condition and a little something special.</span></div></div>
+            <div class="pt"><i>02</i><div><b>The whole story, up front.</b><span>Clear details. Considered advice. No guesswork.</span></div></div>
+            <div class="pt"><i>03</i><div><b>Your time. Your pace.</b><span>A personal viewing, without the pressure.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ CLOSING + FOOTER ============ -->
+<footer class="dark-foot">
+  <div class="wrap">
+    <div class="closing">
+      <div>
+        <p class="eyebrow">Your next chapter</p>
+        <h2 class="h2">A great drive.<br>A good place to start.</h2>
+      </div>
+      <a class="btn btn--rust" href="collection.html">Explore our cars <svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
+    </div>
+
+    <div class="foot-rule">
+      <div class="foot-row">
+        <div>
+          <span class="wordmark"><b>VELOCE</b><span>MOTOR HOUSE</span></span>
+          <p class="foot-tag">Independent spirit. A personal approach.</p>
+        </div>
+        <nav class="foot-links">
+          <a href="collection.html">The collection</a>
+          <a href="#approach">Our approach</a>
+        </nav>
+      </div>
+      <div class="foot-fine">
+        <span>A fictional dealership concept. Inventory, specifications and prices are illustrative.</span>
+        <span>Design &amp; build, Soniya Varshney</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script type="module" src="js/hero.js"></script>
+</body>
+</html>
