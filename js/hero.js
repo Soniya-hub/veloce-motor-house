@@ -1,6 +1,6 @@
 import { mountCar, hasWebGL, PAINTS } from './car3d.js';
 
-const stage = document.getElementById('stage');
+const stage = document.getElementById('hero') || document.getElementById('stage');
 const canvas = document.getElementById('carCanvas');
 if (stage && canvas) {
   if (!hasWebGL()) {

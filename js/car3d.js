@@ -176,7 +176,7 @@ function buildCar() {
   car.add(new THREE.Mesh(bodyGeometry(), [paint, glass]));
 
   const archMat = new THREE.MeshStandardMaterial({ color: 0x141518, roughness: 0.75, metalness: 0.2 });
-  const trimMat = new THREE.MeshStandardMaterial({ color: 0x16171A, roughness: 0.5, metalness: 0.45 });
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0x0C0D0F, roughness: 0.78, metalness: 0.2, envMapIntensity: 0.35 });
 
   for (const x of [AXLE_F, AXLE_R]) {
     for (const z of [TRACK, -TRACK]) {
@@ -267,7 +267,7 @@ export function mountCar(canvas, { onReady } = {}) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   const camera = new THREE.PerspectiveCamera(30, 2, 0.1, 100);
-  camera.position.set(4.9, 1.5, 4.8);
+  camera.position.set(5.55, 1.62, 5.35);
 
   const key = new THREE.DirectionalLight(0xffffff, 2.6);
   key.position.set(4.5, 7, 3.5); scene.add(key);
@@ -288,7 +288,7 @@ export function mountCar(canvas, { onReady } = {}) {
   controls.enableZoom = false;
   controls.minPolarAngle = 0.80;
   controls.maxPolarAngle = 1.46;
-  controls.target.set(0, 0.54, 0);
+  controls.target.set(0, 0.50, 0);
   controls.autoRotate = false;
 
   /* The car turns with the page: scrolling past the stage sweeps it through
@@ -311,6 +311,10 @@ export function mountCar(canvas, { onReady } = {}) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    // on a wide hero the car is pushed right of centre, clear of the headline
+    const shift = w > 820 ? w * 0.13 : 0;
+    if (shift) camera.setViewOffset(w, h, -shift, 0, w, h);
+    else camera.clearViewOffset();
     camera.updateProjectionMatrix();
   }
   resize();
@@ -335,6 +339,7 @@ export function mountCar(canvas, { onReady } = {}) {
     const out = [];
     const sRot = car.rotation.y;
     car.rotation.y = 0;
+    camera.clearViewOffset();
     renderer.setSize(900, 675, false);
     camera.aspect = 4 / 3;
     for (const s of specs) {

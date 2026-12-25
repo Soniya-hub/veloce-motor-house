@@ -8,13 +8,20 @@
     menu.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       menu.setAttribute('aria-expanded', String(open));
+      if (open) document.getElementById('hdr')?.classList.add('is-stuck');
     });
   }
 
   const hdr = document.getElementById('hdr');
   if (hdr) {
-    const onScroll = () => hdr.classList.toggle('is-stuck', scrollY > 8);
+    // over a full-bleed hero the header stays transparent until the hero is nearly gone
+    const hero = document.getElementById('hero');
+    const onScroll = () => {
+      const trigger = hero ? hero.offsetHeight - hdr.offsetHeight - 10 : 8;
+      hdr.classList.toggle('is-stuck', scrollY > trigger);
+    };
     addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
     onScroll();
   }
 

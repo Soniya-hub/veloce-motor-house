@@ -328,3 +328,80 @@ input[type=range]{width:100%;accent-color:var(--rust);background:transparent}
   position:absolute;bottom:0;right:0;font-size:10px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--muted);
 }
+
+/* ============================================================
+   Full-bleed hero: the 3D car behind the headline
+   ============================================================ */
+.hero-full{
+  position:relative;
+  height:min(100svh,860px);
+  min-height:600px;
+  background:linear-gradient(180deg,#272420,#151310 58%,#0D0C0A);
+  overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero-full canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  cursor:grab;z-index:0;
+}
+.hero-full canvas:active{cursor:grabbing}
+.hero-full.no3d canvas{display:none}
+.hero-full .stage-fallback{display:none;position:absolute;inset:0;place-items:center;background:none}
+.hero-full.no3d .stage-fallback{display:grid}
+.hero-full.no3d .swatches,.hero-full.no3d .stage-hint{display:none}
+
+/* keeps the headline legible over whatever the car is doing */
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(100deg,rgba(10,9,8,.90) 0%,rgba(10,9,8,.72) 26%,rgba(10,9,8,.18) 52%,rgba(10,9,8,0) 70%),
+    linear-gradient(0deg,rgba(10,9,8,.55) 0%,rgba(10,9,8,0) 34%);
+}
+@media (max-width:820px){
+  .hero-scrim{background:linear-gradient(180deg,rgba(10,9,8,.86) 0%,rgba(10,9,8,.55) 42%,rgba(10,9,8,.25) 62%,rgba(10,9,8,.7) 100%)}
+}
+
+.hero-inner{position:relative;z-index:2;pointer-events:none}
+.hero-inner>*{pointer-events:auto}
+.hero-inner .eyebrow{margin-bottom:1.6rem}
+.eyebrow--onDark{color:rgba(243,240,234,.74)}
+.hero-inner h1{color:var(--paper);max-width:14ch}
+.hero-sub{
+  margin-top:1.5rem;max-width:34ch;font-size:1rem;line-height:1.6;
+  color:rgba(243,240,234,.72);
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.1rem}
+
+.hero-full .stage-badge{top:auto;bottom:1.3rem;left:28px;z-index:3}
+.hero-full .stage-hint{left:auto;right:1.5rem;bottom:4.4rem;z-index:3}
+.hero-full .swatches{right:1.5rem;bottom:1.3rem;z-index:3}
+@media (max-width:820px){
+  .hero-full{height:auto;min-height:0;padding:7.5rem 0 13.5rem;align-items:flex-start}
+  .hero-full canvas{top:auto;bottom:0;height:52%}
+  .hero-full .stage-badge{left:20px;bottom:1rem}
+  .hero-full .stage-hint{display:none}
+  .hero-full .swatches{right:20px;bottom:1rem}
+}
+
+/* the caption strip under the hero */
+.hero-full + .wrap .stage-caption{border-bottom:1px solid var(--line);padding-top:1.5rem}
+
+/* ---- header sits over the hero until you scroll past it ---- */
+.has-hero .hdr{
+  position:fixed;top:0;left:0;right:0;
+  background:transparent;color:var(--paper);
+  transition:background .35s ease,color .35s ease;
+}
+.has-hero section[id],.has-hero [id]{scroll-margin-top:86px}
+.has-hero .hdr .wordmark span{color:rgba(243,240,234,.58)}
+.has-hero .hdr-nav a{color:rgba(243,240,234,.78)}
+.has-hero .hdr-nav a:hover{color:var(--paper)}
+.has-hero .hdr .menu-btn{color:rgba(243,240,234,.8)}
+.has-hero .hdr .btn--ink{background:var(--paper);color:var(--ink)}
+.has-hero .hdr .btn--ink:hover{background:#fff}
+.has-hero .hdr.is-stuck{background:var(--paper);color:var(--text);border-bottom-color:var(--line)}
+.has-hero .hdr.is-stuck .wordmark span{color:var(--muted)}
+.has-hero .hdr.is-stuck .hdr-nav a{color:var(--muted)}
+.has-hero .hdr.is-stuck .hdr-nav a:hover{color:var(--text)}
+.has-hero .hdr.is-stuck .menu-btn{color:var(--muted)}
+.has-hero .hdr.is-stuck .btn--ink{background:var(--ink);color:var(--paper)}

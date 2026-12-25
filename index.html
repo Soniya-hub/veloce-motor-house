@@ -15,7 +15,7 @@
 }}
 </script>
 </head>
-<body>
+<body class="has-hero">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="arw" viewBox="0 0 12 12"><path d="M3 9L9 3M9 3H3.9M9 3v5.1" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -46,41 +46,41 @@
 <main>
 
   <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Independent spirit. Exceptional cars.</p>
-      <div class="hero-top">
-        <h1 class="display">For the love<br>of the drive.</h1>
-        <div class="hero-aside">
-          <p class="body-sm">Some cars get you there. The right one makes you take the long way home.</p>
-          <a class="btn btn--rust" href="collection.html">Explore the collection <svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
-        </div>
-      </div>
+  <section class="hero-full" id="hero">
+    <canvas id="carCanvas" aria-label="A three-dimensional coupe you can turn and repaint"></canvas>
+    <div class="stage-fallback"><svg viewBox="0 0 200 72"><use href="#coupe"></use></svg></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-      <!-- the 3D stage -->
-      <div class="stage" id="stage">
-        <span class="stage-badge">The paint studio</span>
-        <canvas id="carCanvas" aria-label="A three-dimensional coupe you can turn and repaint"></canvas>
-        <div class="stage-hint" id="hint">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 5.5L2.5 8 5 10.5M11 5.5L13.5 8 11 10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Drag to turn
-        </div>
-        <div class="swatches" id="swatches" role="group" aria-label="Paint finish"></div>
-        <div class="stage-fallback"><svg viewBox="0 0 200 72"><use href="#coupe"></use></svg></div>
-      </div>
-
-      <div class="stage-caption">
-        <div class="nm">
-          <span class="idx">01 /</span>
-          <div>
-            <b>See it in your finish.</b>
-            <div class="sub">Turn the car, change the paint, then come and drive the real one.</div>
-          </div>
-        </div>
-        <a class="textlink" href="collection.html">Discover this car <svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
+    <div class="wrap hero-inner">
+      <p class="eyebrow eyebrow--onDark">Independent spirit. Exceptional cars.</p>
+      <h1 class="display">For the love<br>of the drive.</h1>
+      <p class="hero-sub">Some cars get you there. The right one makes you take the long way home.</p>
+      <div class="hero-cta">
+        <a class="btn btn--rust" href="collection.html">Explore the collection <svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
+        <a class="btn btn--line-d" href="#approach">Our approach <svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
       </div>
     </div>
+
+    <span class="stage-badge">The paint studio</span>
+    <div class="stage-hint" id="hint">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M5 5.5L2.5 8 5 10.5M11 5.5L13.5 8 11 10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Drag to turn
+    </div>
+    <div class="swatches" id="swatches" role="group" aria-label="Paint finish"></div>
   </section>
+
+  <div class="wrap">
+    <div class="stage-caption">
+      <div class="nm">
+        <span class="idx">01 /</span>
+        <div>
+          <b>See it in your finish.</b>
+          <div class="sub">Turn the car, change the paint, then come and drive the real one.</div>
+        </div>
+      </div>
+      <a class="textlink" href="collection.html">Discover this car <svg class="arw" width="11" height="11"><use href="#arw"></use></svg></a>
+    </div>
+  </div>
 
   <!-- ============ COLLECTION ============ -->
   <section class="sec" id="collection">
